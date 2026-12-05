@@ -89,7 +89,7 @@ def get_binding(name: str, env: Any = None, default: Any = None) -> Any:
     active_env = env if env is not None else get_worker_env()
     if active_env is not None:
         val = _read_attr_or_key(active_env, name)
-        if val is not None and val != "":
+        if val is not None:
             return val
 
     os_val = os.getenv(name)

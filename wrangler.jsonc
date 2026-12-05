@@ -25,7 +25,8 @@
   },
   // Non-sensitive runtime configuration only.
   // Sensitive secrets (JWT_SECRET_KEY, UPSTASH_REDIS_REST_TOKEN,
-  // VOICE_INTERNAL_SERVICE_TOKEN, CRYVEX_CLOUD_SERVICE_TOKEN, etc.)
+  // VOICE_AI_INTERNAL_SERVICE_TOKEN, CLOUD_INTERNAL_SERVICE_TOKEN,
+  // VOICE_AI_TRANSCRIPTION_SERVICE_KEY, VOICE_AI_PRODUCT_INTELLIGENCE_SERVICE_KEY)
   // MUST be set via `npx wrangler secret put <KEY>`.
   "vars": {
     "APP_ENV": "production",
@@ -35,8 +36,7 @@
     "TRUST_PROXY_HEADERS": "true",
     "JWT_ALGORITHM": "HS256",
     "ACCESS_TOKEN_EXPIRE_MINUTES": "1440",
-    "CORS_ORIGINS": "https://app.cryvex.in,https://shopflow.cryvex.in",
-    "VOICE_AI_SERVICE_URL": "https://voice.cryvex.in",
-    "VOICE_AI_TIMEOUT_SECONDS": "15.0"
+    "CORS_ALLOWED_ORIGINS": "https://app.cryvex.in,https://shopflow.cryvex.in",
+    "VOICE_AI_BASE_URL": "https://voice.cryvex.in"
   }
 }

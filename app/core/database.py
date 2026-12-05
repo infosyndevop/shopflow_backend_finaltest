@@ -138,6 +138,7 @@ async def create_asyncpg_connection(env: Any = None) -> asyncpg.Connection:
             user=str(user),
             password=str(password) if password is not None else None,
             database=str(database),
+            statement_cache_size=0,
         )
 
     test_db_url = os.getenv("TEST_DATABASE_URL")
