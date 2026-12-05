@@ -47,13 +47,19 @@ class Default(WorkerEntrypoint):
             cron = getattr(controller, "cron", None)
             logger.info("Scheduled maintenance triggered (cron=%s)", cron)
 
-            audit_result = await audit_cleanup_service.execute_cleanup(env=env)
-            logger.info("Scheduled audit cleanup completed: %s", audit_result)
+            try:
+                audit_result = await audit_cleanup_service.execute_cleanup(env=env)
+                logger.info("Scheduled audit cleanup completed: %s", audit_result)
+            except Exception:
+                logger.exception("Scheduled audit cleanup failed")
 
-            idempotency_deleted = await run_idempotency_cleanup(env=env)
-            logger.info(
-                "Scheduled idempotency cleanup completed: deleted=%s",
-                idempotency_deleted,
-            )
+            try:
+                idempotency_deleted = await run_idempotency_cleanup(env=env)
+                logger.info(
+                    "Scheduled idempotency cleanup completed: deleted=%s",
+                    idempotency_deleted,
+                )
+            except Exception:
+                logger.exception("Scheduled idempotency cleanup failed")
         finally:
             reset_worker_env(token)
