@@ -12,7 +12,7 @@
   
   "hyperdrive": [
     {
-      "binding": "shopflowworker",
+      "binding": "HYPERDRIVE",
       "id": "cd2630da1d594f8fb376aabc98463492"
     }
   ],
