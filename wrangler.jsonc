@@ -9,12 +9,11 @@
   "observability": {
     "enabled": true
   },
-  // Replace <YOUR_HYPERDRIVE_CONFIG_ID> with the ID from:
-  //   npx wrangler hyperdrive create shopflow-pg --connection-string="postgres://..."
+  
   "hyperdrive": [
     {
-      "binding": "HYPERDRIVE",
-      "id": "<YOUR_HYPERDRIVE_CONFIG_ID>"
+      "binding": "shopflowworker",
+      "id": "cd2630da1d594f8fb376aabc98463492"
     }
   ],
   // Hourly cron trigger for audit log retention (3-day) & expired idempotency cleanup
