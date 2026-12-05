@@ -1,0 +1,6 @@
+# Dependencies for running Alembic database migrations outside Cloudflare Workers
+# (e.g., CI/CD pipeline or local admin workstation).
+alembic>=1.13.0
+sqlalchemy[asyncio]>=2.0.0
+asyncpg>=0.30.0
+pydantic-settings>=2.5.0
