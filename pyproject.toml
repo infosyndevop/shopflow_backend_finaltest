@@ -29,3 +29,7 @@ migrations = [
     "asyncpg>=0.30.0",
     "pydantic-settings>=2.5.0",
 ]
+
+[tool.setuptools.packages.find]
+include = ["app", "app.*"]
+exclude = ["migrations", "migrations.*", "tests", "tests.*"]
