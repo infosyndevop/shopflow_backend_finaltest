@@ -20,3 +20,5 @@ venv/
 tests/
 tests/
 **/tests/
+tests/
+**/tests/
